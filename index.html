@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Sports in Jordan - الرياضة في الأردن</title>
+    <meta name="description" content="اكتشف الأماكن الرياضية في مختلف مدن الأردن: عمان، إربد، العقبة، الكرك، عجلون، السلط، الطفيلة، معان.">
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+    <style>
+        /* ---------- RESET & VARIABLES (same as before, but included inline for completeness) ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        :root {
+            --primary: #1e6f5c;
+            --secondary: #289672;
+            --accent: #e6dd3b;
+            --light: #f5f5f5;
+            --dark: #222;
+            --font-size: 1rem;
+            --img-scale: 1;
+            --card-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            --bg-color: var(--light);
+            --text-color: var(--dark);
+            --card-bg: white;
+            --header-bg: linear-gradient(90deg, var(--primary), var(--secondary));
+            --footer-bg: var(--dark);
+            --footer-text: white;
+        }
+        :root[data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --header-bg: linear-gradient(90deg, #0d3b2f, #0f4d3a);
+            --footer-bg: #0a0a0a;
+            --footer-text: #ccc;
+            --card-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--font-size);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s, font-size 0.25s ease;
+            min-height: 100vh;
+        }
+        .jordan-flag-bg {
+            background-image: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)),
+                url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'><rect width='1200' height='800' fill='%23007A3D'/><rect width='1200' height='533.333' y='0' fill='%23000'/><rect width='1200' height='266.667' y='266.667' fill='%23fff'/><polygon points='0,0 480,400 0,800' fill='%23CE1126'/><g transform='translate(160,400) scale(1)'><polygon points='0,-60 14,-18 58,-18 22,8 36,56 0,28 -36,56 -22,8 -58,-18 -14,-18' fill='%23fff'/></g></svg>");
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        :root[data-theme="dark"] .jordan-flag-bg {
+            background-image: linear-gradient(rgba(18,18,18,0.9), rgba(18,18,18,0.9)),
+                url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'><rect width='1200' height='800' fill='%23007A3D'/><rect width='1200' height='533.333' y='0' fill='%23000'/><rect width='1200' height='266.667' y='266.667' fill='%23fff'/><polygon points='0,0 480,400 0,800' fill='%23CE1126'/><g transform='translate(160,400) scale(1)'><polygon points='0,-60 14,-18 58,-18 22,8 36,56 0,28 -36,56 -22,8 -58,-18 -14,-18' fill='%23fff'/></g></svg>");
+        }
+
+        /* Accessibility Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary);
+            color: white;
+            padding: 8px;
+            z-index: 200;
+            text-decoration: none;
+            border-radius: 0 0 4px 0;
+        }
+        .skip-link:focus { top: 0; }
+
+        /* Header & Controls */
+        header {
+            background: var(--header-bg);
+            color: #fff;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 120;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+            backdrop-filter: blur(4px);
+        }
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .logo h1 { font-size: 1.2rem; font-weight: 700; }
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .theme-controls, .font-controls, .image-controls, .language-controls {
+            display: flex;
+            gap: 6px;
+        }
+        .control-btn {
+            background: rgba(255,255,255,0.18);
+            color: white;
+            border: 0;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .control-btn:hover { background: rgba(255,255,255,0.3); }
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            background: transparent;
+            border: 0;
+            color: white;
+            cursor: pointer;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+            justify-content: flex-end;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        nav ul li a:hover, nav ul li a:focus {
+            background: rgba(255,255,255,0.14);
+            outline: none;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+        .hero {
+            background: rgba(255,255,255,0.92);
+            padding: 2.2rem;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+        :root[data-theme="dark"] .hero { background: rgba(30,30,30,0.92); }
+        .hero h2 { color: var(--primary); font-size: 2rem; margin-bottom: 0.6rem; }
+        .hero p { font-size: 1.05rem; color: #333; max-width: 900px; margin: 0 auto 1.2rem; }
+        :root[data-theme="dark"] .hero p { color: #ddd; }
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 10px 22px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            border: 0;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 26px rgba(0,0,0,0.12); }
+
+        .destinations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.4rem;
+            margin-top: 1.6rem;
+        }
+        .destination-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.24s;
+        }
+        .destination-card:hover { transform: translateY(-8px); }
+        .destination-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transform: scale(var(--img-scale));
+            transition: transform 0.3s;
+        }
+        .card-content { padding: 1.2rem; }
+        .card-content h3 { color: var(--primary); margin-bottom: 6px; }
+        .card-content p { color: #444; }
+        :root[data-theme="dark"] .card-content p { color: #bbb; }
+
+        /* Pages */
+        .page { display: none; }
+        .active { display: block; }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 1.6rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid rgba(230,221,59,0.18);
+        }
+        .page-header h2 { color: var(--primary); font-size: 1.6rem; }
+
+        .location-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin-bottom: 1.6rem;
+            align-items: center;
+        }
+        .location-info img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            height: 280px;
+            object-fit: cover;
+            transform: scale(var(--img-scale));
+            transition: transform 0.3s;
+        }
+        .map-container {
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+        .map-container iframe { width: 100%; height: 300px; border: 0; }
+
+        .gallery-controls {
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .gallery-controls label { font-weight: 600; color: var(--primary); }
+        .gallery-controls select {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 10px;
+            margin-top: 1rem;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 180px;
+            box-shadow: var(--card-shadow);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(var(--img-scale));
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover img { transform: scale(calc(var(--img-scale) + 0.08)); }
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 0.5rem;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.24s;
+        }
+        .gallery-item:hover .gallery-caption { transform: translateY(0); }
+        .download-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 12px;
+            z-index: 2;
+            backdrop-filter: blur(4px);
+            transition: background 0.2s;
+        }
+        .download-btn:hover { background: var(--primary); }
+        .gallery-item.highlight {
+            box-shadow: 0 0 0 3px var(--primary);
+            transition: box-shadow 0.2s;
+        }
+
+        .events-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .event-card {
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+        }
+        .event-card h4 { color: var(--primary); margin-bottom: 6px; }
+        .event-date { color: var(--secondary); font-weight: 700; margin-bottom: 8px; }
+
+        footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 2rem 1rem;
+            margin-top: 2rem;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+        .footer-section h3 { color: var(--accent); margin-bottom: 0.6rem; }
+        .footer-section a { color: #d9d9d9; text-decoration: none; display: block; margin: 0.3rem 0; }
+        .footer-section a:hover { text-decoration: underline; }
+        .copyright { text-align: center; margin-top: 1rem; color: #aaa; padding-top: 0.8rem; border-top: 1px solid rgba(255,255,255,0.06); }
+
+        /* Back to Top */
+        #back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        #back-to-top:hover { background: var(--secondary); transform: translateY(-3px); }
+        @media (max-width: 768px) {
+            #back-to-top { width: 40px; height: 40px; font-size: 20px; bottom: 20px; right: 20px; }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .location-info { grid-template-columns: 1fr; }
+            .hero h2 { font-size: 1.6rem; }
+            .hamburger { display: block; }
+            nav ul {
+                display: none;
+                flex-direction: column;
+                gap: 0.6rem;
+                background: rgba(0,0,0,0.8);
+                backdrop-filter: blur(6px);
+                position: absolute;
+                right: 1rem;
+                top: 66px;
+                padding: 12px;
+                border-radius: 10px;
+            }
+            nav ul.show { display: flex; }
+            .header-container { justify-content: flex-start; }
+            .controls { order: 1; width: 100%; justify-content: space-between; margin-top: 0.5rem; }
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body class="jordan-flag-bg" dir="rtl">
+    <a href="#main-content" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <h1 id="site-title">الرياضة في الأردن</h1>
+            </div>
+
+            <div class="controls" role="toolbar">
+                <div class="theme-controls" role="group" aria-label="تبديل الوضع">
+                    <button class="control-btn" id="theme-toggle" title="تبديل الوضع">🌙</button>
+                </div>
+                <div class="font-controls" role="group" aria-label="التحكم بحجم الخط">
+                    <button class="control-btn" id="decrease-font" title="تصغير الخط">A-</button>
+                    <button class="control-btn" id="reset-font" title="حجم افتراضي">A</button>
+                    <button class="control-btn" id="increase-font" title="تكبير الخط">A+</button>
+                </div>
+                <div class="image-controls" role="group" aria-label="التحكم بحجم الصور">
+                    <button class="control-btn" id="decrease-img" title="تصغير الصور">🖼️-</button>
+                    <button class="control-btn" id="reset-img" title="حجم صور افتراضي">🖼️</button>
+                    <button class="control-btn" id="increase-img" title="تكبير الصور">🖼️+</button>
+                </div>
+                <div class="language-controls" role="group" aria-label="اختيار اللغة">
+                    <button class="control-btn" id="arabic-lang" title="العربية">العربية</button>
+                    <button class="control-btn" id="english-lang" title="English">English</button>
+                </div>
+            </div>
+
+            <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="primary-nav">☰ <span class="sr-only">فتح القائمة</span></button>
+
+            <nav aria-label="القائمة الرئيسية">
+                <ul id="primary-nav">
+                    <li><a href="#" class="nav-link" data-page="home" id="nav-home">الرئيسية</a></li>
+                    <li><a href="#" class="nav-link" data-page="amman" id="nav-amman">عمان</a></li>
+                    <li><a href="#" class="nav-link" data-page="irbid" id="nav-irbid">إربد</a></li>
+                    <li><a href="#" class="nav-link" data-page="aqaba" id="nav-aqaba">العقبة</a></li>
+                    <li><a href="#" class="nav-link" data-page="karak" id="nav-karak">الكرك</a></li>
+                    <li><a href="#" class="nav-link" data-page="ajloun" id="nav-ajloun">عجلون</a></li>
+                    <li><a href="#" class="nav-link" data-page="salt" id="nav-salt">السلط</a></li>
+                    <li><a href="#" class="nav-link" data-page="tafileh" id="nav-tafileh">الطفيلة</a></li>
+                    <li><a href="#" class="nav-link" data-page="maan" id="nav-maan">معان</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- الصفحة الرئيسية -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h2 id="hero-title">الرياضة والمجتمع في الأردن</h2>
+                <p id="hero-description">اكتشف أجمل الأماكن الرياضية في مختلف مدن الأردن، من الممشى الجديد في عمان إلى مدينة الحسن الرياضية في إربد، وشواطئ العقبة المميزة لممارسة الرياضات المائية.</p>
+                <a href="#" class="btn nav-link" data-page="amman" id="explore-btn">استكشف الأماكن الرياضية</a>
+            </div>
+
+            <div class="destinations">
+                <!-- بطاقات المدن (جميع المدن) -->
+                <div class="destination-card"><img src="images/download.webp" alt="عمان"><div class="card-content"><h3 id="amman-card-title">عمان</h3><p id="amman-card-desc">الممشى الرياضي الجديد في عمان يوفر مسارات للمشي والركض وركوب الدراجات.</p><a href="#" class="btn nav-link" data-page="amman">اكتشف المزيد</a></div></div>
+                <div class="destination-card"><img src="images/R.jpeg" alt="إربد"><div class="card-content"><h3 id="irbid-card-title">إربد</h3><p id="irbid-card-desc">مدينة الحسن الرياضية في إربد توفر مرافق متكاملة لمختلف الرياضات.</p><a href="#" class="btn nav-link" data-page="irbid">اكتشف المزيد</a></div></div>
+                <div class="destination-card"><img src="images/العقبة.jpg" alt="العقبة"><div class="card-content"><h3 id="aqaba-card-title">العقبة</h3><p id="aqaba-card-desc">شواطئ العقبة الجميلة توفر فرصاً رائعة لممارسة الرياضات المائية.</p><a href="#" class="btn nav-link" data-page="aqaba">اكتشف المزيد</a></div></div>
+                <div class="destination-card"><img src="images/ملعب كرك.webp" alt="الكرك"><div class="card-content"><h3 id="karak-card-title">الكرك</h3><p id="karak-card-desc">مدينة الأمير فيصل الرياضية تدعم كرة القدم والرياضات الجماعية في الجنوب.</p><a href="#" class="btn nav-link" data-page="karak">اكتشف المزيد</a></div></div>
+                <div class="destination-card"><img src="images/OIP (7).webp" alt="عجلون"><div class="card-content"><h3 id="ajloun-card-title">عجلون</h3><p id="ajloun-card-desc">مسارات عجلون الخضراء وجهة مثالية للمشي الطويل والمغامرات الجبلية.</p><a href="#" class="btn nav-link" data-page="ajloun">اكتشف المزيد</a></div></div>
+                <div class="destination-card"><img src="images/d.webp" alt="السلط"><div class="card-content"><h3 id="salt-card-title">السلط</h3><p id="salt-card-desc">الممشى التراثي في السلط يتيح ممارسة المشي والاستجمام في بيئة تاريخية.</p><a href="#" class="btn nav-link" data-page="salt">اكتشف المزيد</a></div></div>
+                <div class="destination-card"><img src="images/tafilah.webp" alt="الطفيلة"><div class="card-content"><h3 id="tafileh-card-title">الطفيلة</h3><p id="tafileh-card-desc">الطفيلة وجهة مثالية لرياضات المغامرات والتخييم والمشي الجبلي.</p><a href="#" class="btn nav-link" data-page="tafileh">اكتشف المزيد</a></div></div>
+                <div class="destination-card"><img src="images/MA3AN.webp" alt="معان"><div class="card-content"><h3 id="maan-card-title">معان</h3><p id="maan-card-desc">ملعب معان يضم مرافق حديثة ويدعم الأنشطة الرياضية في الجنوب.</p><a href="#" class="btn nav-link" data-page="maan">اكتشف المزيد</a></div></div>
+            </div>
+            <div class="events-list" id="home-events"></div>
+        </section>
+
+        <!-- صفحة عمان (مع الخريطة والقائمة المنسدلة والتحميل) -->
+        <section id="amman" class="page">
+            <div class="page-header"><h2 id="amman-page-title">المناطق الرياضية في عمان</h2><p id="amman-page-desc">اكتشف الأماكن المخصصة للرياضة في العاصمة الأردنية</p></div>
+            <div class="location-info">
+                <div><img src="images/شخص بايسكل.webp" alt="الممشى الرياضي"></div>
+                <div class="location-details">
+                    <h3 id="amman-location-title">الممشى الرياضي الجديد في عمان</h3>
+                    <p id="amman-location-desc">يعد الممشى الرياضي في عمان من أحدث المشاريع الرياضية، يوفر مسارات للمشي والركض والدراجات.</p>
+                    <h4 id="amman-facilities-title">المرافق المتوفرة:</h4>
+                    <ul id="amman-facilities-list"><li>مسارات للمشي والركض</li><li>مسارات منفصلة للدراجات</li><li>مناطق تمارين خارجية</li><li>مقاعد استراحة</li><li>مرافق صحية</li></ul>
+                    <p id="amman-location-impact">يساهم في تعزيز نمط الحياة الصحية ويشكل نقطة تجمع للعائلات والشباب.</p>
+                </div>
+            </div>
+            <div class="map-container"><iframe title="خريطة عمان" src="https://maps.google.com/maps?q=31.945367,35.928372&z=14&output=embed" width="100%" height="300" style="border:0;" allowfullscreen loading="lazy"></iframe></div>
+            <div class="gallery-controls"><label for="amman-image-select">التنقل بين الصور:</label><select id="amman-image-select"><option value="0">ركوب الدراجات</option><option value="1">المشي والركض</option></select></div>
+            <div class="image-gallery" id="amman-gallery">
+                <div class="gallery-item" data-img-index="0"><img src="images/4a6b7f75-61bd-4090-8b85-8ee123204d9c.jpg" alt="ركوب الدراجات" loading="lazy"><div class="gallery-caption">ركوب الدراجات</div><button class="download-btn" data-src="images/4a6b7f75-61bd-4090-8b85-8ee123204d9c.jpg">📥 تحميل</button></div>
+                <div class="gallery-item" data-img-index="1"><img src="images/مشي عمان.webp" alt="المشي" loading="lazy"><div class="gallery-caption">المشي والركض</div><button class="download-btn" data-src="images/مشي عمان.webp">📥 تحميل</button></div>
+            </div>
+            <div class="events-list" id="amman-events"></div>
+        </section>
+
+        <!-- إربد -->
+        <section id="irbid" class="page">
+            <div class="page-header"><h2 id="irbid-page-title">المناطق الرياضية في إربد</h2><p id="irbid-page-desc">اكتشف مدينة الحسن الرياضية والمرافق الرياضية في إربد</p></div>
+            <div class="location-info"><div><img src="images/R (1).jpeg" alt="مدينة الحسن"></div><div class="location-details"><h3 id="irbid-location-title">مدينة الحسن الرياضية</h3><p id="irbid-location-desc">مرافق متكاملة لمختلف الرياضات، ملعب رئيسي، مسابح أولمبية، ملاعب تنس وكرة سلة.</p><h4 id="irbid-facilities-title">المرافق المتوفرة:</h4><ul id="irbid-facilities-list"><li>ملعب رئيسي</li><li>مسابح أولمبية</li><li>ملاعب تنس</li><li>مسار للركض</li><li>مناطق خضراء</li></ul><p id="irbid-location-impact">تشهد إقبالاً كبيراً وتقام فيها بطولات محلية ودولية.</p></div></div>
+            <div class="map-container"><iframe title="خريطة إربد" src="https://maps.google.com/maps?q=32.5556,35.8500&z=14&output=embed" width="100%" height="300" style="border:0;" allowfullscreen loading="lazy"></iframe></div>
+            <div class="gallery-controls"><label for="irbid-image-select">التنقل بين الصور:</label><select id="irbid-image-select"><option value="0">الملعب الرئيسي</option><option value="1">المسبح الأولمبي</option></select></div>
+            <div class="image-gallery" id="irbid-gallery">
+                <div class="gallery-item" data-img-index="0"><img src="images/OIP (1).webp" alt="الملعب الرئيسي" loading="lazy"><div class="gallery-caption">الملعب الرئيسي</div><button class="download-btn" data-src="images/OIP (1).webp">📥 تحميل</button></div>
+                <div class="gallery-item" data-img-index="1"><img src="images/مسبح مدينة الحسن.jpg" alt="المسبح" loading="lazy"><div class="gallery-caption">المسبح الأولمبي</div><button class="download-btn" data-src="images/مسبح مدينة الحسن.jpg">📥 تحميل</button></div>
+            </div>
+            <div class="events-list" id="irbid-events"></div>
+        </section>
+
+        <!-- العقبة -->
+        <section id="aqaba" class="page">
+            <div class="page-header"><h2 id="aqaba-page-title">المناطق الرياضية في العقبة</h2><p id="aqaba-page-desc">اكتشف الرياضات المائية والأنشطة الرياضية في العقبة</p></div>
+            <div class="location-info"><div class="location-details"><h3 id="aqaba-location-title">الرياضات المائية في العقبة</h3><p id="aqaba-location-desc">وجهة مثالية للرياضات المائية: غوص، سنوركلينج، تزلج على الماء، وكورنيش حديث.</p><h4 id="aqaba-facilities-title">الرياضات والمرافق:</h4><ul id="aqaba-facilities-list"><li>مراكز غوص</li><li>تزلج على الماء</li><li>مسارات مشي على الكورنيش</li><li>مراكز لياقة</li></ul><p id="aqaba-location-impact">تطور كبير في البنية التحتية الرياضية مع كورنيش بطول عدة كيلومترات.</p></div><div><img src="images/العقبة.jpg" alt="العقبة"></div></div>
+            <div class="map-container"><iframe title="خريطة العقبة" src="https://maps.google.com/maps?q=29.5267,35.0078&z=14&output=embed" width="100%" height="300" style="border:0;" allowfullscreen loading="lazy"></iframe></div>
+            <div class="gallery-controls"><label for="aqaba-image-select">التنقل بين الصور:</label><select id="aqaba-image-select"><option value="0">الغوص</option><option value="1">القوارب</option></select></div>
+            <div class="image-gallery" id="aqaba-gallery">
+                <div class="gallery-item" data-img-index="0"><img src="images/غوصص.jpeg" alt="الغوص" loading="lazy"><div class="gallery-caption">الغوص والسنوركلينج</div><button class="download-btn" data-src="images/غوصص.jpeg">📥 تحميل</button></div>
+                <div class="gallery-item" data-img-index="1"><img src="images/قوارب العقبة.webp" alt="القوارب" loading="lazy"><div class="gallery-caption">القوارب والرياضات المائية</div><button class="download-btn" data-src="images/قوارب العقبة.webp">📥 تحميل</button></div>
+            </div>
+            <div class="events-list" id="aqaba-events"></div>
+        </section>
+
+        <!-- الكرك -->
+        <section id="karak" class="page">
+            <div class="page-header"><h2 id="karak-page-title">المناطق الرياضية في الكرك</h2><p id="karak-page-desc">اكتشف مدينة الأمير فيصل الرياضية في الجنوب</p></div>
+            <div class="location-info"><div><img src="images/ملعب كرك.webp" alt="مدينة الأمير فيصل"></div><div class="location-details"><h3 id="karak-location-title">مدينة الأمير فيصل الرياضية</h3><p id="karak-location-desc">تعتبر مدينة الأمير فيصل الرياضية في الكرك القلب النابض للرياضة في المحافظات الجنوبية، وتقدم خدماتها لشباب المنطقة لدعم رياضة كرة القدم والرياضات الجماعية الأخرى.</p><h4 id="karak-facilities-title">المرافق المتوفرة:</h4><ul id="karak-facilities-list"><li>ملعب كرة قدم رئيسي مطابق للمواصفات الدولية</li><li>صالات رياضية متعددة الأغراض (سلة، طائرة، يد)</li><li>مضمار للجري حول الملعب</li><li>مرافق تدريب ومكاتب إدارية</li></ul><p id="karak-location-impact">تقام على ملاعب المدينة العديد من مباريات دوري المحترفين والبطولات المحلية، مما يعزز الحراك الرياضي والتنافسي في منطقة الجنوب.</p></div></div>
+            <div class="map-container"><iframe title="خريطة الكرك" src="https://maps.google.com/maps?q=31.1851,35.7048&z=14&output=embed" width="100%" height="300" style="border:0;" allowfullscreen loading="lazy"></iframe></div>
+            <div class="gallery-controls"><label for="karak-image-select">التنقل بين الصور:</label><select id="karak-image-select"><option value="0">الصالة الرياضية</option><option value="1">مباريات كرة القدم</option></select></div>
+            <div class="image-gallery" id="karak-gallery">
+                <div class="gallery-item" data-img-index="0"><img src="images/صالة كرك.webp" alt="الصالة الرياضية" loading="lazy"><div class="gallery-caption">الصالة الرياضية</div><button class="download-btn" data-src="images/صالة كرك.webp">📥 تحميل</button></div>
+                <div class="gallery-item" data-img-index="1"><img src="images/لعب كرة كرك.jpg" alt="مباراة كرة قدم" loading="lazy"><div class="gallery-caption">مباريات كرة القدم</div><button class="download-btn" data-src="images/لعب كرة كرك.jpg">📥 تحميل</button></div>
+            </div>
+            <div class="events-list" id="karak-events"></div>
+        </section>
+
+        <!-- عجلون -->
+        <section id="ajloun" class="page">
+            <div class="page-header"><h2 id="ajloun-page-title">الرياضات الطبيعية في عجلون</h2><p id="ajloun-page-desc">اكتشف مسارات المشي والمغامرات في غابات عجلون</p></div>
+            <div class="location-info"><div><img src="images/OIP (7).webp" alt="غابات عجلون"></div><div class="location-details"><h3 id="ajloun-location-title">مسارات المشي الطويل والمغامرات</h3><p id="ajloun-location-desc">تتميز عجلون بطبيعتها الجبلية وغاباتها الكثيفة، ما يجعلها وجهة مثالية لرياضة المشي الطويل (Hiking) وتسلق الجبال. إنها جنة لمحبي الرياضات في الهواء الطلق والبيئة الطبيعية.</p><h4 id="ajloun-facilities-title">الأنشطة والمرافق المتوفرة:</h4><ul id="ajloun-facilities-list"><li>مسارات متنوعة للمشي تناسب جميع المستويات</li><li>مناطق مخصصة للتسلق والانزلاق بالحبل (Zip-lining)</li><li>رياضة ركوب الدراجات الجبلية (Mountain Biking)</li><li>مخيمات صديقة للبيئة لخدمة المغامرين</li></ul><p id="ajloun-location-impact">تساهم هذه الأنشطة في تعزيز السياحة البيئية وتوفر بيئة صحية ومحفزة للمواطنين والسياح للانخراط في النشاط البدني وسط الطبيعة.</p></div></div>
+            <div class="map-container"><iframe title="خريطة عجلون" src="https://maps.google.com/maps?q=32.3327,35.7517&z=14&output=embed" width="100%" height="300" style="border:0;" allowfullscreen loading="lazy"></iframe></div>
+            <div class="gallery-controls"><label for="ajloun-image-select">التنقل بين الصور:</label><select id="ajloun-image-select"><option value="0">ركوب الدراجات الجبلية</option><option value="1">المشي الطويل</option></select></div>
+            <div class="image-gallery" id="ajloun-gallery">
+                <div class="gallery-item" data-img-index="0"><img src="images/دراجات عجلون.webp" alt="دراجات جبلية" loading="lazy"><div class="gallery-caption">ركوب الدراجات الجبلية</div><button class="download-btn" data-src="images/دراجات عجلون.webp">📥 تحميل</button></div>
+                <div class="gallery-item" data-img-index="1"><img src="images/مشي عجلون.webp" alt="المشي الطويل" loading="lazy"><div class="gallery-caption">المشي الطويل</div><button class="download-btn" data-src="images/مشي عجلون.webp">📥 تحميل</button></div>
+            </div>
+            <div class="events-list" id="ajloun-events"></div>
+        </section>
+
+        <!-- السلط -->
+        <section id="salt" class="page">
+            <div class="page-header"><h2 id="salt-page-title">المناطق الرياضية في السلط</h2><p id="salt-page-desc">اكتشف المزيج الفريد بين التراث والرياضة في السلط</p></div>
+            <div class="location-info"><div><img src="images/d.webp" alt="الممشى التراثي"></div><div class="location-details"><h3 id="salt-location-title">الممشى التراثي في السلط</h3><p id="salt-location-desc">يجمع الممشى بين الجمال المعماري التراثي للسلط والنشاط البدني، حيث تم تصميمه ليتناغم مع الأبنية التاريخية ويقدم مسارات آمنة للمشي والاستجمام.</p><h4 id="salt-facilities-title">المرافق المتوفرة:</h4><ul id="salt-facilities-list"><li>مسارات مشي ترابية ومعبّدة</li><li>نقاط راحة مع إطلالات بانورامية</li><li>لوحات تعريفية عن المواقع التراثية</li><li>مواقف للزوار</li></ul><p id="salt-location-impact">يعزز الممشى السياحة الرياضية والثقافية ويشجع المجتمع المحلي على ممارسة النشاط البدني في بيئة غنية بالتاريخ.</p></div></div>
+            <div class="map-container"><iframe title="خريطة السلط" src="https://maps.google.com/maps?q=32.0392,35.7272&z=14&output=embed" width="100%" height="300" style="border:0;" allowfullscreen loading="lazy"></iframe></div>
+            <div class="gallery-controls"><label for="salt-image-select">التنقل بين الصور:</label><select id="salt-image-select"><option value="0">المشي التراثي</option><option value="1">إطلالات بانورامية</option></select></div>
+            <div class="image-gallery" id="salt-gallery">
+                <div class="gallery-item" data-img-index="0"><img src="images/سسلططط.jpeg" alt="المشي التراثي" loading="lazy"><div class="gallery-caption">المشي التراثي</div><button class="download-btn" data-src="images/سسلططط.jpeg">📥 تحميل</button></div>
+                <div class="gallery-item" data-img-index="1"><img src="images/اطلالة السلط.jpg" alt="إطلالة السلط" loading="lazy"><div class="gallery-caption">إطلالات بانورامية</div><button class="download-btn" data-src="images/اطلالة السلط.jpg">📥 تحميل</button></div>
+            </div>
+            <div class="events-list" id="salt-events"></div>
+        </section>
+
+        <!-- الطفيلة -->
+        <section id="tafileh" class="page">
+            <div class="page-header"><h2 id="tafileh-page-title">الرياضات الطبيعية في الطفيلة</h2><p id="tafileh-page-desc">الطفيلة وجهة المغامرات والتخييم الجبلي</p></div>
+            <div class="location-info"><div class="location-details"><h3 id="tafileh-location-title">مسارات المشي والمغامرات في الطفيلة</h3><p id="tafileh-location-desc">تعتبر الطفيلة من المحافظات التي تتميز بتضاريسها الجبلية وطبيعتها الخلابة، مما يجعلها نقطة جذب لرياضات المشي الطويل، تسلق الجبال، والتخييم البيئي.</p><h4 id="tafileh-facilities-title">الأنشطة المتوفرة:</h4><ul id="tafileh-facilities-list"><li>مسارات تحدي للمشي الطويل</li><li>مناطق مخصصة للتخييم والرحلات</li><li>فعاليات تسلق الجبال</li><li>أنشطة سياحة بيئية</li></ul><p id="tafileh-location-impact">تعمل المحافظة على تطوير مرافقها لخدمة السياحة البيئية والرياضية، ما يشجع الزوار على استكشاف جمالها وممارسة النشاط البدني في بيئة صحية.</p></div><div><img src="images/tafilah.webp" alt="الطفيلة"></div></div>
+            <div class="map-container"><iframe title="خريطة الطفيلة" src="https://maps.google.com/maps?q=30.8377,35.6044&z=14&output=embed" width="100%" height="300" style="border:0;" allowfullscreen loading="lazy"></iframe></div>
+            <div class="gallery-controls"><label for="tafileh-image-select">التنقل بين الصور:</label><select id="tafileh-image-select"><option value="0">المشي الجبلي</option><option value="1">التخييم البيئي</option></select></div>
+            <div class="image-gallery" id="tafileh-gallery">
+                <div class="gallery-item" data-img-index="0"><img src="images/مشي طفيلة.jpg" alt="المشي الجبلي" loading="lazy"><div class="gallery-caption">المشي الجبلي</div><button class="download-btn" data-src="images/مشي طفيلة.jpg">📥 تحميل</button></div>
+                <div class="gallery-item" data-img-index="1"><img src="images/تخييم طفيلة.jpg" alt="تخييم" loading="lazy"><div class="gallery-caption">التخييم البيئي</div><button class="download-btn" data-src="images/تخييم طفيلة.jpg">📥 تحميل</button></div>
+            </div>
+            <div class="events-list" id="tafileh-events"></div>
+        </section>
+
+        <!-- معان -->
+        <section id="maan" class="page">
+            <div class="page-header"><h2 id="maan-page-title">المناطق الرياضية في معان</h2><p id="maan-page-desc">ملعب معان ودعم الرياضة في الجنوب</p></div>
+            <div class="location-info"><div><img src="images/MA3AN.webp" alt="ملعب معان"></div><div class="location-details"><h3 id="maan-location-title">ملعب معان الرياضي</h3><p id="maan-location-desc">يُعتبر مركزاً رياضياً رئيسياً في المحافظة، ويقدم خدمات متكاملة للرياضيين من مختلف الأعمار.</p><h4 id="maan-facilities-title">المرافق المتوفرة:</h4><ul id="maan-facilities-list"><li>ملعب كرة قدم مع أرضية صناعية</li><li>صالة رياضية داخلية</li><li>منطقة للياقة البدنية</li><li>مرافق إدارية وتدريبية</li></ul><p id="maan-location-impact">يساهم في رفع مستوى الأداء الرياضي وتشجيع الشباب على الالتحاق بالأندية والفرق المحلية.</p></div></div>
+            <div class="map-container"><iframe title="خريطة معان" src="https://maps.google.com/maps?q=30.192,35.734&z=14&output=embed" width="100%" height="300" style="border:0;" allowfullscreen loading="lazy"></iframe></div>
+            <div class="gallery-controls"><label for="maan-image-select">التنقل بين الصور:</label><select id="maan-image-select"><option value="0">الصالة الداخلية</option><option value="1">ملعب كرة القدم</option></select></div>
+            <div class="image-gallery" id="maan-gallery">
+                <div class="gallery-item" data-img-index="0"><img src="images/ملعب معان داخلي.jpg" alt="الصالة الداخلية" loading="lazy"><div class="gallery-caption">الصالة الرياضية</div><button class="download-btn" data-src="images/ملعب معان داخلي.jpg">📥 تحميل</button></div>
+                <div class="gallery-item" data-img-index="1"><img src="images/ملعب معان خارجي.jpg" alt="الملعب الخارجي" loading="lazy"><div class="gallery-caption">ملعب كرة القدم</div><button class="download-btn" data-src="images/ملعب معان خارجي.jpg">📥 تحميل</button></div>
+            </div>
+            <div class="events-list" id="maan-events"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section"><h3 id="footer-about-title">حول الموقع</h3><p id="footer-about-desc">يهدف موقع الرياضة في الأردن إلى التعريف بالأماكن الرياضية في مختلف مدن المملكة وتشجيع ممارسة الرياضة كجزء من نمط الحياة الصحية.</p></div>
+            <div class="footer-section"><h3 id="footer-links-title">روابط سريعة</h3><a href="#" class="nav-link" data-page="home">الرئيسية</a><a href="#" class="nav-link" data-page="amman">عمان</a><a href="#" class="nav-link" data-page="irbid">إربد</a><a href="#" class="nav-link" data-page="aqaba">العقبة</a><a href="#" class="nav-link" data-page="karak">الكرك</a><a href="#" class="nav-link" data-page="ajloun">عجلون</a><a href="#" class="nav-link" data-page="salt">السلط</a><a href="#" class="nav-link" data-page="tafileh">الطفيلة</a><a href="#" class="nav-link" data-page="maan">معان</a></div>
+        </div>
+        <div class="copyright" id="copyright-text">2025 - 2026 BY JOMAN ALQAWASMI AND SALAM DERANEH</div>
+    </footer>
+
+    <button id="back-to-top" aria-label="العودة إلى الأعلى">↑</button>
+
+    <script>
+        // بيانات الأحداث (لكل صفحة)
+        const eventsData = {
+            home: [
+                { titleAr: "ماراثون عمان الدولي", titleEn: "Amman International Marathon", date: "2025-11-15", locationAr: "عمان", locationEn: "Amman", descAr: "سباق سنوي يجمع آلاف المشاركين.", descEn: "Annual race with thousands of participants." },
+                { titleAr: "بطولة إربد للسباحة", titleEn: "Irbid Swimming Championship", date: "2025-10-20", locationAr: "إربد", locationEn: "Irbid", descAr: "بطولة في مدينة الحسن الرياضية.", descEn: "Championship at Al-Hassan Sports City." },
+                { titleAr: "مهرجان العقبة للرياضات المائية", titleEn: "Aqaba Water Sports Festival", date: "2025-12-05", locationAr: "العقبة", locationEn: "Aqaba", descAr: "مسابقات تزلج وغوص.", descEn: "Water skiing and diving competitions." }
+            ],
+            amman: [{ titleAr: "سباق الدراجات", titleEn: "Cycling Race", date: "2025-12-10", locationAr: "الممشى", locationEn: "Walkway", descAr: "سباق دوري", descEn: "League race" }],
+            irbid: [{ titleAr: "مباراة دوري", titleEn: "League Match", date: "2025-12-01", locationAr: "الملعب", locationEn: "Stadium", descAr: "قمة بين الرمثا والحسين", descEn: "Derby" }],
+            aqaba: [{ titleAr: "بطولة الغوص", titleEn: "Diving Championship", date: "2025-11-29", locationAr: "خليج العقبة", locationEn: "Aqaba Gulf", descAr: "مسابقة دولية", descEn: "International contest" }],
+            karak: [{ titleAr: "بطولة الكرك المفتوحة لكرة القدم", titleEn: "Karak Open Football Tournament", date: "2025-11-20", locationAr: "مدينة الأمير فيصل", locationEn: "Prince Faisal City", descAr: "بطولة كروية لأندية الجنوب.", descEn: "Football tournament for southern clubs." }],
+            ajloun: [{ titleAr: "ماراثون عجلون للمغامرات", titleEn: "Ajloun Adventure Marathon", date: "2025-11-25", locationAr: "عجلون", locationEn: "Ajloun", descAr: "سباق للمشي الطويل واختراق الضاحية.", descEn: "Long-distance hiking and cross-country race." }],
+            salt: [{ titleAr: "ماراثون السلط التراثي", titleEn: "Salt Heritage Marathon", date: "2025-12-01", locationAr: "السلط", locationEn: "Salt", descAr: "جري على الممشى التراثي", descEn: "Run on the heritage promenade." }],
+            tafileh: [{ titleAr: "مهرجان الطفيلة الجبلي", titleEn: "Tafileh Mountain Festival", date: "2025-12-08", locationAr: "الطفيلة", locationEn: "Tafileh", descAr: "فعاليات تسلق جبال ومشي طويل.", descEn: "Mountain climbing and hiking events." }],
+            maan: [{ titleAr: "بطولة معان لكرة القدم", titleEn: "Maan Football Championship", date: "2025-12-15", locationAr: "ملعب معان", locationEn: "Maan Stadium", descAr: "بطولة بين فرق المحافظة.", descEn: "Tournament between governorate teams." }]
+        };
+
+        let currentLang = 'ar';
+
+        function formatDate(dateStr) {
+            return new Date(dateStr).toLocaleDateString(currentLang === 'ar' ? 'ar-EG' : 'en-US', { year:'numeric', month:'long', day:'numeric' });
+        }
+
+        function updateEventsForPage(pageId) {
+            const container = document.getElementById(`${pageId}-events`);
+            if (!container) return;
+            const events = eventsData[pageId] || [];
+            container.innerHTML = events.map(ev => `
+                <div class="event-card">
+                    <h4>${currentLang === 'ar' ? ev.titleAr : ev.titleEn}</h4>
+                    <div class="event-date">${formatDate(ev.date)} - ${currentLang === 'ar' ? ev.locationAr : ev.locationEn}</div>
+                    <p>${currentLang === 'ar' ? ev.descAr : ev.descEn}</p>
+                </div>
+            `).join('');
+        }
+
+        function updateLanguage() {
+            const isAr = currentLang === 'ar';
+            document.body.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+            document.getElementById('site-title').textContent = isAr ? 'الرياضة في الأردن' : 'Sports in Jordan';
+            document.getElementById('nav-home').textContent = isAr ? 'الرئيسية' : 'Home';
+            document.getElementById('hero-title').textContent = isAr ? 'الرياضة والمجتمع في الأردن' : 'Sports and Community in Jordan';
+            document.getElementById('hero-description').textContent = isAr ? 'اكتشف أجمل الأماكن الرياضية في مختلف مدن الأردن...' : 'Discover the most beautiful sports venues across Jordan...';
+            document.getElementById('explore-btn').textContent = isAr ? 'استكشف الأماكن الرياضية' : 'Explore Sports Venues';
+            document.getElementById('footer-about-title').textContent = isAr ? 'حول الموقع' : 'About the Site';
+            document.getElementById('footer-about-desc').textContent = isAr ? 'يهدف موقع الرياضة في الأردن إلى التعريف بالأماكن الرياضية...' : 'The Sports in Jordan website aims to introduce sports venues...';
+            document.getElementById('footer-links-title').textContent = isAr ? 'روابط سريعة' : 'Quick Links';
+            document.getElementById('copyright-text').textContent = isAr ? '2025 - 2026 BY JOMAN ALQAWASMI AND SALAM DERANEH' : '2025 - 2026 BY JOMAN ALQAWASMI AND SALAM DERANEH';
+
+            // تحديث عناوين البطاقات (جميع المدن)
+            const cards = [
+                {id:'amman-card-title', ar:'عمان', en:'Amman'},
+                {id:'amman-card-desc', ar:'الممشى الرياضي الجديد في عمان يوفر مسارات للمشي والركض وركوب الدراجات.', en:'The new sports promenade in Amman provides safe and beautiful paths for walking, running, and cycling.'},
+                {id:'irbid-card-title', ar:'إربد', en:'Irbid'},
+                {id:'irbid-card-desc', ar:'مدينة الحسن الرياضية في إربد توفر مرافق متكاملة لمختلف أنواع الرياضات.', en:'Al-Hassan Sports City in Irbid offers integrated facilities for various types of sports.'},
+                {id:'aqaba-card-title', ar:'العقبة', en:'Aqaba'},
+                {id:'aqaba-card-desc', ar:'شواطئ العقبة الجميلة توفر فرصاً رائعة لممارسة الرياضات المائية.', en:'Aqaba\'s beautiful beaches offer great opportunities for water sports.'},
+                {id:'karak-card-title', ar:'الكرك', en:'Karak'},
+                {id:'karak-card-desc', ar:'مدينة الأمير فيصل الرياضية تدعم كرة القدم والرياضات الجماعية في الجنوب.', en:'Prince Faisal Sports City supports football and team sports in the south.'},
+                {id:'ajloun-card-title', ar:'عجلون', en:'Ajloun'},
+                {id:'ajloun-card-desc', ar:'مسارات عجلون الخضراء وجهة مثالية للمشي الطويل والمغامرات الجبلية.', en:'Ajloun\'s green trails are an ideal destination for hiking and mountain adventure sports.'},
+                {id:'salt-card-title', ar:'السلط', en:'Salt'},
+                {id:'salt-card-desc', ar:'الممشى التراثي في السلط يتيح ممارسة المشي والاستجمام في بيئة تاريخية.', en:'The Heritage Promenade in Salt allows walking and recreation in a historical environment.'},
+                {id:'tafileh-card-title', ar:'الطفيلة', en:'Tafileh'},
+                {id:'tafileh-card-desc', ar:'الطفيلة وجهة مثالية لرياضات المغامرات والتخييم والمشي الجبلي.', en:'Tafileh is an ideal destination for adventure sports, camping, and mountain hiking.'},
+                {id:'maan-card-title', ar:'معان', en:'Maan'},
+                {id:'maan-card-desc', ar:'ملعب معان يضم مرافق حديثة ويدعم الأنشطة الرياضية في الجنوب.', en:'Maan Stadium features modern facilities and supports sports activities in the south.'}
+            ];
+            cards.forEach(c => { const el = document.getElementById(c.id); if(el) el.textContent = isAr ? c.ar : c.en; });
+
+            // تحديث عناوين الصفحات وأوصافها لكل مدينة
+            const pages = ['amman','irbid','aqaba','karak','ajloun','salt','tafileh','maan'];
+            const pageTitles = {
+                amman: { ar:'المناطق الرياضية في عمان', en:'Sports Areas in Amman' },
+                irbid: { ar:'المناطق الرياضية في إربد', en:'Sports Areas in Irbid' },
+                aqaba: { ar:'المناطق الرياضية في العقبة', en:'Sports Areas in Aqaba' },
+                karak: { ar:'المناطق الرياضية في الكرك', en:'Sports Areas in Karak' },
+                ajloun: { ar:'الرياضات الطبيعية في عجلون', en:'Natural Sports in Ajloun' },
+                salt: { ar:'المناطق الرياضية في السلط', en:'Sports Areas in Salt' },
+                tafileh: { ar:'الرياضات الطبيعية في الطفيلة', en:'Natural Sports in Tafileh' },
+                maan: { ar:'المناطق الرياضية في معان', en:'Sports Areas in Maan' }
+            };
+            const pageDescs = {
+                amman: { ar:'اكتشف الأماكن المخصصة للرياضة في العاصمة الأردنية', en:'Discover dedicated sports venues in the Jordanian capital' },
+                irbid: { ar:'اكتشف مدينة الحسن الرياضية والمرافق الرياضية في إربد', en:'Discover Al-Hassan Sports City and sports facilities in Irbid' },
+                aqaba: { ar:'اكتشف الرياضات المائية والأنشطة الرياضية في العقبة', en:'Discover water sports and athletic activities in Aqaba' },
+                karak: { ar:'اكتشف مدينة الأمير فيصل الرياضية في الجنوب', en:'Discover Prince Faisal Sports City in the South' },
+                ajloun: { ar:'اكتشف مسارات المشي والمغامرات في غابات عجلون', en:'Discover hiking and adventure trails in Ajloun\'s forests' },
+                salt: { ar:'اكتشف المزيج الفريد بين التراث والرياضة في السلط', en:'Discover the unique blend of heritage and sport in Salt' },
+                tafileh: { ar:'الطفيلة وجهة المغامرات والتخييم الجبلي', en:'Tafileh: The destination for adventure and mountain camping' },
+                maan: { ar:'ملعب معان ودعم الرياضة في الجنوب', en:'Maan Stadium and supporting sports in the South' }
+            };
+            pages.forEach(p => {
+                const titleEl = document.getElementById(`${p}-page-title`);
+                const descEl = document.getElementById(`${p}-page-desc`);
+                if(titleEl) titleEl.textContent = isAr ? pageTitles[p].ar : pageTitles[p].en;
+                if(descEl) descEl.textContent = isAr ? pageDescs[p].ar : pageDescs[p].en;
+            });
+
+            // تحديث الأحداث للصفحة الحالية
+            const currentPage = document.querySelector('.page.active')?.id || 'home';
+            updateEventsForPage(currentPage);
+        }
+
+        // وظائف التحكم
+        function setupDownloadButtons() {
+            document.querySelectorAll('.download-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    const src = btn.getAttribute('data-src');
+                    if (!src) return;
+                    try {
+                        const response = await fetch(src);
+                        if (!response.ok) throw new Error();
+                        const blob = await response.blob();
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = src.split('/').pop();
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                    } catch {
+                        window.open(src, '_blank');
+                    }
+                });
+            });
+        }
+
+        function setupGallerySelectors() {
+            const cities = ['amman','irbid','aqaba','karak','ajloun','salt','tafileh','maan'];
+            cities.forEach(city => {
+                const select = document.getElementById(`${city}-image-select`);
+                const gallery = document.getElementById(`${city}-gallery`);
+                if (select && gallery) {
+                    select.addEventListener('change', (e) => {
+                        const idx = parseInt(e.target.value);
+                        const target = gallery.querySelector(`.gallery-item[data-img-index="${idx}"]`);
+                        if (target) {
+                            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            target.classList.add('highlight');
+                            setTimeout(() => target.classList.remove('highlight'), 1000);
+                        }
+                    });
+                }
+            });
+        }
+
+        function setupBackToTop() {
+            const btn = document.getElementById('back-to-top');
+            window.addEventListener('scroll', () => btn.style.display = window.scrollY > 300 ? 'flex' : 'none');
+            btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+
+        function setupControls() {
+            document.getElementById('decrease-font').onclick = () => changeFontSize(-0.1);
+            document.getElementById('reset-font').onclick = () => document.documentElement.style.setProperty('--font-size', '1rem');
+            document.getElementById('increase-font').onclick = () => changeFontSize(0.1);
+            document.getElementById('decrease-img').onclick = () => changeImageScale(-0.1);
+            document.getElementById('reset-img').onclick = () => document.documentElement.style.setProperty('--img-scale', '1');
+            document.getElementById('increase-img').onclick = () => changeImageScale(0.1);
+        }
+        function changeFontSize(delta) { let cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--font-size')) || 1; let nxt = Math.min(1.6, Math.max(0.8, cur+delta)); document.documentElement.style.setProperty('--font-size', nxt+'rem'); }
+        function changeImageScale(delta) { let cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--img-scale')) || 1; let nxt = Math.min(1.3, Math.max(0.8, cur+delta)); document.documentElement.style.setProperty('--img-scale', nxt); }
+
+        function initTheme() { const saved = localStorage.getItem('theme') || 'light'; document.documentElement.setAttribute('data-theme', saved); document.getElementById('theme-toggle').textContent = saved === 'dark' ? '☀️' : '🌙'; }
+        function toggleTheme() { const cur = document.documentElement.getAttribute('data-theme'); const newTheme = cur === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', newTheme); localStorage.setItem('theme', newTheme); document.getElementById('theme-toggle').textContent = newTheme === 'dark' ? '☀️' : '🌙'; }
+
+        function setupNavigation() {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = link.getAttribute('data-page');
+                    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                    const activePage = document.getElementById(target);
+                    if (activePage) activePage.classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    updateEventsForPage(target);
+                });
+            });
+        }
+
+        function setupHamburger() {
+            const hamburger = document.getElementById('hamburger');
+            const nav = document.getElementById('primary-nav');
+            hamburger.addEventListener('click', () => {
+                const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+                hamburger.setAttribute('aria-expanded', (!expanded).toString());
+                nav.classList.toggle('show');
+            });
+            window.addEventListener('resize', () => { if(window.innerWidth > 900) { nav.classList.remove('show'); hamburger.setAttribute('aria-expanded', 'false'); } });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+            setupControls();
+            setupNavigation();
+            setupHamburger();
+            setupBackToTop();
+            setupDownloadButtons();
+            setupGallerySelectors();
+            document.getElementById('arabic-lang').addEventListener('click', () => { currentLang = 'ar'; updateLanguage(); });
+            document.getElementById('english-lang').addEventListener('click', () => { currentLang = 'en'; updateLanguage(); });
+            updateLanguage();
+            updateEventsForPage('home');
+        });
+    </script>
+</body>
+</html>
